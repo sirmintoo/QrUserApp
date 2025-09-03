@@ -1,97 +1,214 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# QR Scanner with User Data Management
 
-# Getting Started
+A React Native application that allows users to create profiles, generate QR codes, and scan QR codes to view user information. The app stores user data locally and provides a seamless experience for sharing and viewing user profiles.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 🚀 Features
 
-## Step 1: Start Metro
+- **User Profile Creation**: Create detailed user profiles with personal information
+- **QR Code Generation**: Generate QR codes containing user profile data
+- **QR Code Scanning**: Scan QR codes to view user profiles (placeholder implementation)
+- **Local Data Storage**: Store user data locally using AsyncStorage
+- **Modern UI**: Clean and intuitive user interface
+- **Cross-Platform**: Works on both iOS and Android
+- **TypeScript Support**: Full type safety throughout the application
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 📱 Screenshots
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+The app includes the following screens:
+- **Home Screen**: Main navigation hub
+- **Profile Screen**: Create and edit user profiles
+- **QR Display Screen**: View and share generated QR codes
+- **QR Scanner Screen**: Scan QR codes (placeholder implementation)
+- **User Viewer Screen**: Display scanned user information
 
-```sh
-# Using npm
-npm start
+## 🛠️ Tech Stack
 
-# OR using Yarn
-yarn start
+- **React Native 0.81.1**: Cross-platform mobile development
+- **TypeScript**: Type-safe JavaScript
+- **React Navigation**: Navigation between screens
+- **AsyncStorage**: Local data persistence
+- **React Native SVG**: SVG rendering for QR codes
+- **React Native QRCode SVG**: QR code generation
+- **React Native Permissions**: Camera permission handling
+- **React Native Vector Icons**: Icon library
+
+## 📋 Prerequisites
+
+Before running this project, make sure you have:
+
+- **Node.js** (v18.20.8 or higher)
+- **npm** or **yarn**
+- **React Native CLI**
+- **Android Studio** (for Android development)
+- **Xcode** (for iOS development, macOS only)
+- **Java Development Kit (JDK)**
+- **CocoaPods** (for iOS dependencies)
+
+## 🚀 Getting Started
+
+### 1. Clone the Repository
+
+```bash
+git clone <repository-url>
+cd QrUserApp
 ```
 
-## Step 2: Build and run your app
+### 2. Install Dependencies
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+```bash
+npm install
+```
 
-### Android
+### 3. iOS Setup (macOS only)
 
-```sh
-# Using npm
+```bash
+cd ios
+pod install
+cd ..
+```
+
+### 4. Android Setup
+
+Make sure you have:
+- Android Studio installed
+- Android SDK configured
+- Android emulator or physical device connected
+
+### 5. Run the Application
+
+#### For Android:
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+#### For iOS (macOS only):
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## 📁 Project Structure
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```
+QrUserApp/
+├── src/
+│   ├── components/          # Reusable UI components
+│   │   └── QRScanner.tsx   # QR code scanner component
+│   ├── screens/            # Application screens
+│   │   ├── HomeScreen.tsx
+│   │   ├── ProfileScreen.tsx
+│   │   ├── QRDisplayScreen.tsx
+│   │   ├── QRScannerScreen.tsx
+│   │   └── UserViewerScreen.tsx
+│   ├── navigation/         # Navigation configuration
+│   │   └── AppNavigator.tsx
+│   ├── services/          # Business logic and API calls
+│   │   └── StorageService.ts
+│   ├── types/             # TypeScript type definitions
+│   │   └── index.ts
+│   ├── utils/             # Utility functions
+│   │   └── QRUtils.ts
+│   └── constants/         # App constants
+│       └── index.ts
+├── android/               # Android-specific files
+├── ios/                   # iOS-specific files
+├── App.tsx               # Main application component
+└── package.json          # Dependencies and scripts
+```
 
-## Step 3: Modify your app
+## 🔧 Configuration
 
-Now that you have successfully run the app, let's make changes!
+### Android Permissions
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+The app requires camera permission for QR code scanning. This is already configured in:
+- `android/app/src/main/AndroidManifest.xml`
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### iOS Permissions
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+Camera usage description is configured in:
+- `ios/QrUserApp/Info.plist`
 
-## Congratulations! :tada:
+## 📖 Usage Guide
 
-You've successfully run and modified your React Native App. :partying_face:
+### Creating a User Profile
 
-### Now what?
+1. Open the app and navigate to the Profile screen
+2. Fill in your personal information:
+   - Name
+   - Email
+   - Phone
+   - Company
+   - Job Title
+   - Bio
+3. Tap "Save Profile" to store your information
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+### Generating a QR Code
 
-# Troubleshooting
+1. After creating a profile, navigate to the QR Display screen
+2. Your QR code will be automatically generated
+3. Share the QR code with others
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+### Scanning QR Codes
 
-# Learn More
+1. Navigate to the QR Scanner screen
+2. Grant camera permission when prompted
+3. Point the camera at a QR code to scan it
+4. View the user information from the scanned QR code
 
-To learn more about React Native, take a look at the following resources:
+## 🐛 Troubleshooting
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+### Common Issues
+
+#### Build Errors
+- Clean build cache: `cd android && ./gradlew clean && cd ..`
+- Clear npm cache: `npm cache clean --force`
+- Reinstall dependencies: `rm -rf node_modules && npm install`
+
+#### Permission Issues
+- Ensure camera permissions are granted in device settings
+- Check that permissions are properly configured in platform files
+
+#### QR Code Issues
+- Ensure QR codes contain valid JSON data
+- Check that the QR code is not damaged or blurry
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/new-feature`
+3. Commit your changes: `git commit -am 'Add new feature'`
+4. Push to the branch: `git push origin feature/new-feature`
+5. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 🆘 Support
+
+If you encounter any issues or have questions:
+
+1. Check the troubleshooting section above
+2. Search existing issues in the repository
+3. Create a new issue with detailed information about your problem
+
+## 🔮 Future Enhancements
+
+- [ ] Implement actual QR code scanning functionality
+- [ ] Add user authentication
+- [ ] Implement cloud data synchronization
+- [ ] Add QR code history
+- [ ] Implement QR code customization options
+- [ ] Add export functionality for user data
+- [ ] Implement dark mode support
+- [ ] Add accessibility features
+
+## 📊 Performance Notes
+
+- The app uses AsyncStorage for local data persistence
+- QR codes are generated on-demand to save memory
+- Camera permissions are handled gracefully with user-friendly messages
+- The app is optimized for both iOS and Android platforms
+
+---
+
+**Note**: The QR code scanning functionality is currently implemented as a placeholder. The camera permission system is fully functional, but actual QR code detection will need to be implemented using a suitable camera library.
